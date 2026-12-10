@@ -1,37 +1,32 @@
 class Solution(object):
     def isValidSudoku(self, board):
-        # rows
+        #validating the rows
         for i in range(9):
             s = set()
             for j in range(9):
-                item = board[i][j]
-                if item in s:
+                if board[i][j] in s:
                     return False
-                elif item != '.':
-                    s.add(item)
+                elif board[i][j] != '.':
+                    s.add(board[i][j])
 
-        # columns
-        for j in range(9):
+        #validating the columns
+        for i in range(9):
             s = set()
-            for i in range(9):
-                item = board[i][j]
-                if item in s:
+            for j in range(9):
+                if board[j][i] in s :
                     return False
-                elif item != '.':
-                    s.add(item)
+                elif board[j][i] != '.':
+                    s.add(board[j][i])
 
-        # 3x3 boxes
-        starts = [(0,0), (0,3), (0,6),
-                  (3,0), (3,3), (3,6),
-                  (6,0), (6,3), (6,6)]
+        #validating the 3*3 boxes
+        starts = [(0,0), (0,3), (0,6), (3,0),(3,3),(3,6),(6,0),(6,3),(6,6) ]
 
-        for i, j in starts:
-            s = set()
+        for i , j in starts:
+            s= set()
             for row in range(i, i+3):
-                for col in range(j, j+3):
-                    item = board[row][col]
-                    if item in s:
+                for column in range(j, j+3):
+                    if board[row][column] in s:
                         return False
-                    elif item != '.':
-                        s.add(item)
+                    elif board[row][column] != '.':
+                        s.add(board[row][column])
         return True
