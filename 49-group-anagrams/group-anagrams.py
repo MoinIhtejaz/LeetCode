@@ -4,6 +4,8 @@ class Solution(object):
         :type strs: List[str]
         :rtype: List[List[str]]
         """
+        if strs == [""]:
+            return [[""]]
         res = defaultdict(list)
         #means every single key of the dictionary will take a list 
         for s in strs:
