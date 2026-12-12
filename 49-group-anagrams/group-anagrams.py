@@ -6,13 +6,12 @@ class Solution(object):
         """
         if strs == [""]:
             return [[""]]
+
         res = defaultdict(list)
-        #means every single key of the dictionary will take a list 
         for s in strs:
-            count = [0] * 26
+            count = [0]*26
             for c in s:
                 count[ord(c) - ord("a")] = count[ord(c) - ord("a")] +1
-                #0 positions flipped to 1 now
             res[tuple(count)].append(s)
-
+            #tuple becuase keys in a dictionary has to be immutable
         return res.values()
