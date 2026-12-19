@@ -1,22 +1,14 @@
-class Solution(object):
-    def isValid(self, s):
-        """
-        :type s: str
-        :rtype: bool
-        """
-        hashmap = {')':'(', ']':'[', '}':'{'}
+class Solution:
+    def isValid(self, s) :
+        closingMap = {')': '(', ']': '[', '}': '{'}
         stack = []
-        for c in s :
-            if c not in hashmap:
-                #means it is a closing bracket 
-                stack.append(c)
+        for i in s:
+            if i not in closingMap:
+                stack.append(i)              # opening bracket
             else:
-                if not stack:
+                if not stack:                # closer with nothing to match
                     return False
-                else:
-                    popped = stack.pop()
-                    if popped != hashmap[c]:
-                        return False
-
-        return not stack
-        
+                popped = stack.pop()
+                if closingMap[i] != popped:  # wrong type of bracket
+                    return False
+        return len(stack) == 0               # leftover openers mean invalid
