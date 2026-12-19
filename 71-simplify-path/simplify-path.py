@@ -1,25 +1,19 @@
 import re
 class Solution(object):
     def simplifyPath(self, path):
-        """
-        :type path: str
-        :rtype: str
-        """ 
-        path = re.sub(r"/+", "/", path)
-        #removed the extra slashes
+        path = re.sub(r'/+', '/', path)
+        split_array = []
+        split_array = path.split('/')
         stack = []
-        stack = path.split('/')
-        new_stack = []
-        for i in stack:
-            if (i != "" and i!= ".." and i!='.'):
-                new_stack.append(i)
-            elif i == ".." and len(new_stack) != 0:
-                new_stack.pop()
+        for i in split_array :
+            if i != '/' and i!='.' and i != '..' and i != "":
+                stack.append(i)
+            elif i == '..' and len(stack) != 0:
+                stack.pop()
+        #re constructing the string
         new_string = ""
-        for i in new_stack :
+        for i in stack:
             new_string = new_string + '/' + i
-        if len(new_stack) ==0:
-            #empty 
-            return "/"
-
+        if new_string == "":
+            return '/'
         return new_string
