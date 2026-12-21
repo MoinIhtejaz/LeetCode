@@ -5,36 +5,26 @@ class MinStack(object):
         self.minStack = []
 
     def push(self, value):
-        """
-        :type value: int
-        :rtype: None
-        """
+        if len(self.minStack)>0:
+            last_element = self.minStack[-1]
+        else:
+            last_element = value
         self.stack.append(value)
-        val = min(value, self.minStack[-1] if self.minStack else value)
-        #basically if minStack[-1]< value then min(minStack[-1], value)
-        #or else min(value, value)
-        self.minStack.append(val)
-        
+        if last_element > value:
+            self.minStack.append(value)
+        else:
+            self.minStack.append(last_element)
 
     def pop(self):
-        """
-        :rtype: None
-        """
-        self.stack.pop()
-        self.minStack.pop()
+        popped = self.stack.pop()
+        popped1 = self.minStack.pop()
 
     def top(self):
-        """
-        :rtype: int
-        """
         return self.stack[-1]
         
 
     def getMin(self):
-        """
-        :rtype: int
-        """
-        return self.minStack[-1]
+        return self.minStack[len(self.minStack) -1 ]
         
 
 
