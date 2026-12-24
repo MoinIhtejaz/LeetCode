@@ -9,19 +9,34 @@ class Node:
 
 class Solution(object):
     def copyRandomList(self, head):
-        if not head:
-            return None
-        curr = head
-        old_to_new = {} #generating the hashMap
-        while curr:
-            node = Node(x = curr.val) #just generating the nodes
-            old_to_new[curr] = node
-            curr = curr.next 
-        #resetting curr to point to the head   
-        curr = head
-        while curr:
-            new_node = old_to_new[curr]
-            new_node.next = old_to_new[curr.next] if curr.next else None
-            new_node.random = old_to_new[curr.random] if curr.random else None
-            curr = curr.next
-        return old_to_new[head]
+        #generating the nodes and the next pointers for the copy linked list
+        dum = Node(0)
+        dummy = dum 
+        l1 = head
+        while l1 is not None:
+            dummy.next = Node(l1.val)
+            dummy = dummy.next 
+            l1 = l1.next 
+        
+        #the hashmap for the random node lookup
+        l1 = head
+        dummy = dum.next 
+        original_to_copy = {}
+        while (l1 is not None) and (dummy is not None):
+            original_to_copy[l1] = dummy
+            l1 = l1.next 
+            dummy = dummy.next 
+        
+        #setting the random pointers for the copy nodes
+        l1 = head
+        while l1 is not None:
+            if l1.random is None:
+                copy = original_to_copy[l1]
+                copy.random = None
+            else:
+                copy = original_to_copy[l1]
+                random = original_to_copy[l1.random]
+                copy.random = random
+            l1 = l1.next
+
+        return dum.next #ommiting the 0 Node
