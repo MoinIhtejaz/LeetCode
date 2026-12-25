@@ -4,28 +4,27 @@
 #         self.val = val
 #         self.next = next
 class Solution(object):
-    def getkth (self, curr, k):
-        while curr and k > 0:
-            curr = curr.next
-            k = k -1
-        return curr
-
     def reverseKGroup(self, head, k):
-        dummy = ListNode(0, head)
-        groupPrev = dummy
-        while True:
-            kth = self.getkth(groupPrev, k)
-            if not kth:
-                break
-            groupNext = kth.next 
+        # 1. check if k nodes exist
+        temp = head
+        cnt = 0
+        while cnt < k:
+            if temp is None:
+                return head
+            temp = temp.next
+            cnt += 1
 
-            prev, curr = kth.next, groupPrev.next 
-            while curr != groupNext:
-                tmp = curr.next 
-                curr.next = prev
-                prev = curr
-                curr = tmp
-            tmp = groupPrev.next 
-            groupPrev.next = kth 
-            groupPrev = tmp 
-        return dummy.next
+        # 2. recursively solve the rest of the list
+        prevNode = self.reverseKGroup(temp, k)
+
+        # 3. reverse the current group
+        temp = head
+        cnt = 0
+        while cnt < k:
+            nextNode = temp.next
+            temp.next = prevNode
+            prevNode = temp
+            temp = nextNode
+            cnt += 1
+
+        return prevNode
