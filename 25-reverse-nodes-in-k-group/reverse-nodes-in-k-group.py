@@ -5,26 +5,26 @@
 #         self.next = next
 class Solution(object):
     def reverseKGroup(self, head, k):
-        # 1. check if k nodes exist
         temp = head
-        cnt = 0
-        while cnt < k:
+        count = 0
+        while count < k :
             if temp is None:
                 return head
-            temp = temp.next
-            cnt += 1
+            temp = temp.next 
+            count += 1
 
-        # 2. recursively solve the rest of the list
-        prevNode = self.reverseKGroup(temp, k)
+        prevNode = self.reverseKGroup (temp,k)
+        # in alll cases prevNode is the node we want to hook
 
-        # 3. reverse the current group
         temp = head
-        cnt = 0
-        while cnt < k:
-            nextNode = temp.next
+        count = 0
+        while count < k:
+            nextNode = temp.next 
             temp.next = prevNode
             prevNode = temp
             temp = nextNode
-            cnt += 1
-
+            count += 1
+            
         return prevNode
+
+
