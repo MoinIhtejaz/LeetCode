@@ -1,43 +1,61 @@
 class Node:
-    def __init__(self, key, val):
-        self.key, self.val = key, val
-        self.prev = self.next = None
+    def __init__(self, key, value):
+        self.key = key
+        self.value = value
+        self.next = None
+        self.prev = None
 
 class LRUCache(object):
 
     def __init__(self, capacity):
-        self.capacity = capacity
-        self.cache = {}  # key -> node
+        self.capacity = capacity 
+        self.cache = {}
+        self.right = Node(0,0)
+        self.left = Node(0,0)
+        self.right.prev = self.left 
+        self.left.next = self.right
+    #the helper functions will all take node inputs
+    def remove(self,node):
+        prev = node.prev
+        nxt = node.next 
+        
+        prev.next = nxt
+        nxt.prev = prev 
 
-        # left.next = least recently used, right.prev = most recently used
-        self.left, self.right = Node(0, 0), Node(0, 0)
-        self.left.next, self.right.prev = self.right, self.left   # fix 1
+    def insert(self, node):
+        #always from the right most side
+        prev = self.right.prev
+        prev.next = node
+        node.prev = prev
+
+        node.next = self.right
+        self.right.prev = node
+
 
     def get(self, key):
         if key in self.cache:
-            self.remove(self.cache[key])
-            self.insert(self.cache[key])
-            return self.cache[key].val
+            node = self.cache[key]
+            #this is the node
+            self.remove(node)
+            self.insert(node)
+            return node.value
         return -1
 
-    # unlink a node from the list
-    def remove(self, node):
-        prev, nxt = node.prev, node.next
-        prev.next, nxt.prev = nxt, prev   # fix 2
-
-    # insert a node just before right (most recent position)
-    def insert(self, node):
-        prev, nxt = self.right.prev, self.right
-        prev.next = nxt.prev = node
-        node.next, node.prev = nxt, prev
-
     def put(self, key, value):
+        node = Node(key, value)
+        #constructing the node
         if key in self.cache:
             self.remove(self.cache[key])
-        self.cache[key] = Node(key, value)
-        self.insert(self.cache[key])
+        self.cache[key] = node
+        self.insert(node)
 
-        if len(self.cache) > self.capacity:   # fix 3
-            lru = self.left.next
+        if len(self.cache) > self.capacity :
+            #we need to evict
+            lru = self.left.next 
             self.remove(lru)
             del self.cache[lru.key]
+
+# Your LRUCache object will be instantiated and called as such:
+# obj = LRUCache(capacity)
+# param_1 = obj.get(key)
+# obj.put(key,value)
