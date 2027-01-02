@@ -1,13 +1,15 @@
-# Definition for a binary tree node.
-# class TreeNode(object):
-#     def __init__(self, val=0, left=None, right=None):
-#         self.val = val
-#         self.left = left
-#         self.right = right
-class Solution(object):
+class Solution:
     def maxDepth(self, root):
+        # 1. Empty spot: no levels here
         if root is None:
             return 0
-        leftHeight = self.maxDepth(root.left)
-        rightHeight = self.maxDepth(root.right)
-        return max(leftHeight, rightHeight) + 1
+
+        # 2. Ask each side how deep it is
+        left_depth = self.maxDepth(root.left)
+        right_depth = self.maxDepth(root.right)
+
+        # 3. Keep the deeper side
+        deeper = max(left_depth, right_depth)
+
+        # 4. Add 1 for this node
+        return deeper + 1
